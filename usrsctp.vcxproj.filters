@@ -195,4 +195,9 @@
       <UniqueIdentifier>{CC244DE8-4D42-3F7B-86C9-67D37FA84A27}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="usrsctp.def">
+      <Filter>Source Files</Filter>
+    </None>
+  </ItemGroup>
 </Project>
