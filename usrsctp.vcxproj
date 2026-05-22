@@ -56,16 +56,16 @@
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="..\..\..\operating_system\operating_system-windows\port_debug.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="..\..\..\operating_system\operating_system-windows\port_release.props" />
+  </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\Debug\</OutDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">usrsctp.dir\Debug\</IntDir>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">usrsctp</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\Release\</OutDir>
-    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">usrsctp.dir\Release\</IntDir>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">usrsctp</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\MinSizeRel\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">usrsctp.dir\MinSizeRel\</IntDir>
@@ -78,25 +78,32 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <DisableSpecificWarnings>4100;4127;4200;4214;4706;4245;4389;4702;4701;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <Optimization>Disabled</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level4</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
@@ -105,10 +112,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -121,24 +128,31 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DisableSpecificWarnings>4100;4127;4200;4214;4706;4245;4389;4702;4701;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level4</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
@@ -149,10 +163,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -165,24 +179,32 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DisableSpecificWarnings>4100;4127;4200;4214;4706;4245;4389;4702;4701;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <Optimization>MinSpace</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level4</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
@@ -193,10 +215,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -209,25 +231,33 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <BufferSecurityCheck></BufferSecurityCheck>
-      <CallingConvention></CallingConvention>
+      <BufferSecurityCheck>
+      </BufferSecurityCheck>
+      <CallingConvention>
+      </CallingConvention>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <DisableSpecificWarnings>4100;4127;4200;4214;4706;4245;4389;4702;4701;4244</DisableSpecificWarnings>
       <ExceptionHandling>
       </ExceptionHandling>
-      <FloatingPointModel></FloatingPointModel>
-      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <FloatingPointModel>
+      </FloatingPointModel>
+      <ForceConformanceInForLoopScope>
+      </ForceConformanceInForLoopScope>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <MinimalRebuild></MinimalRebuild>
+      <MinimalRebuild>
+      </MinimalRebuild>
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RemoveUnreferencedCodeData>
+      </RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <SupportJustMyCode></SupportJustMyCode>
-      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <SupportJustMyCode>
+      </SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>
+      </TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level4</WarningLevel>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
@@ -236,10 +266,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;SCTP_DEBUG;__Userspace__;SCTP_SIMPLE_ALLOCATOR;SCTP_PROCESS_LEVEL_LOCKS;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>usrsctp\usrsctplib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -251,124 +281,67 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\CMakeLists.txt">
-      <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/camilo/remoting/main/port/networking/libdatachannel/libdatachannel/deps/usrsctp/usrsctplib/CMakeLists.txt</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/camilo/remoting/main/port/networking/libdatachannel -BC:/Users/camilo/remoting/main/port/networking/libdatachannel/build3 --check-stamp-file C:/Users/camilo/remoting/main/port/networking/libdatachannel/build3/libdatachannel/deps/usrsctp/usrsctplib/CMakeFiles/generate.stamp
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCCompilerFlag.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\GNUInstallDirs.cmake;C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctp.pc.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\CMakeFiles\generate.stamp</Outputs>
-      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/camilo/remoting/main/port/networking/libdatachannel/libdatachannel/deps/usrsctp/usrsctplib/CMakeLists.txt</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/camilo/remoting/main/port/networking/libdatachannel -BC:/Users/camilo/remoting/main/port/networking/libdatachannel/build3 --check-stamp-file C:/Users/camilo/remoting/main/port/networking/libdatachannel/build3/libdatachannel/deps/usrsctp/usrsctplib/CMakeFiles/generate.stamp
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCCompilerFlag.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\GNUInstallDirs.cmake;C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctp.pc.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\CMakeFiles\generate.stamp</Outputs>
-      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/camilo/remoting/main/port/networking/libdatachannel/libdatachannel/deps/usrsctp/usrsctplib/CMakeLists.txt</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/camilo/remoting/main/port/networking/libdatachannel -BC:/Users/camilo/remoting/main/port/networking/libdatachannel/build3 --check-stamp-file C:/Users/camilo/remoting/main/port/networking/libdatachannel/build3/libdatachannel/deps/usrsctp/usrsctplib/CMakeFiles/generate.stamp
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCCompilerFlag.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\GNUInstallDirs.cmake;C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctp.pc.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\CMakeFiles\generate.stamp</Outputs>
-      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/camilo/remoting/main/port/networking/libdatachannel/libdatachannel/deps/usrsctp/usrsctplib/CMakeLists.txt</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/camilo/remoting/main/port/networking/libdatachannel -BC:/Users/camilo/remoting/main/port/networking/libdatachannel/build3 --check-stamp-file C:/Users/camilo/remoting/main/port/networking/libdatachannel/build3/libdatachannel/deps/usrsctp/usrsctplib/CMakeFiles/generate.stamp
-if %errorlevel% neq 0 goto :cmEnd
-:cmEnd
-endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
-:cmErrorLevel
-exit /b %1
-:cmDone
-if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCCompilerFlag.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.3\Modules\GNUInstallDirs.cmake;C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctp.pc.in;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\camilo\remoting\main\port\networking\libdatachannel\build3\libdatachannel\deps\usrsctp\usrsctplib\CMakeFiles\generate.stamp</Outputs>
-      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
-    </CustomBuild>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_asconf.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_auth.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_bsd_addr.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_callout.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_cc_functions.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_crc32.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_indata.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_input.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_output.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_pcb.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_peeloff.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_sha1.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_ss_functions.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_sysctl.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_timer.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_userspace.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_usrreq.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctputil.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet6\sctp6_usrreq.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_environment.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_mbuf.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_recv_thread.c" />
-    <ClCompile Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_socket.c" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_atomic.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_environment.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_inpcb.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_ip_icmp.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_ip6_var.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_malloc.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_mbuf.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_queue.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_recv_thread.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_route.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_socketvar.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\user_uma.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\usrsctp.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_asconf.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_auth.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_bsd_addr.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_callout.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_constants.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_crc32.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_header.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_indata.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_input.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_lock_userspace.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_os_userspace.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_os.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_output.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_pcb.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_peeloff.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_process_lock.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_sha1.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_structs.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_sysctl.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_timer.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_uio.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp_var.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctputil.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet\sctp.h" />
-    <ClInclude Include="C:\Users\camilo\remoting\main\port\networking\libdatachannel\libdatachannel\deps\usrsctp\usrsctplib\netinet6\sctp6_var.h" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_asconf.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_auth.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_bsd_addr.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_callout.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_cc_functions.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_crc32.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_indata.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_input.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_output.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_pcb.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_peeloff.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_sha1.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_ss_functions.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_sysctl.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_timer.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_userspace.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctp_usrreq.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet\sctputil.c" />
+    <ClCompile Include="usrsctp\usrsctplib\netinet6\sctp6_usrreq.c" />
+    <ClCompile Include="usrsctp\usrsctplib\user_environment.c" />
+    <ClCompile Include="usrsctp\usrsctplib\user_mbuf.c" />
+    <ClCompile Include="usrsctp\usrsctplib\user_recv_thread.c" />
+    <ClCompile Include="usrsctp\usrsctplib\user_socket.c" />
+    <ClInclude Include="usrsctp\usrsctplib\user_atomic.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_environment.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_inpcb.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_ip_icmp.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_ip6_var.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_malloc.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_mbuf.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_queue.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_recv_thread.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_route.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_socketvar.h" />
+    <ClInclude Include="usrsctp\usrsctplib\user_uma.h" />
+    <ClInclude Include="usrsctp\usrsctplib\usrsctp.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_asconf.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_auth.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_bsd_addr.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_callout.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_constants.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_crc32.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_header.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_indata.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_input.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_lock_userspace.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_os_userspace.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_os.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_output.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_pcb.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_peeloff.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_process_lock.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_sha1.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_structs.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_sysctl.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_timer.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_uio.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp_var.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctputil.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet\sctp.h" />
+    <ClInclude Include="usrsctp\usrsctplib\netinet6\sctp6_var.h" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
