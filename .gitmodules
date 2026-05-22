@@ -1,0 +1,4 @@
+[submodule "usrsctp"]
+	path = usrsctp
+	url = ../../paullouisageneau/usrsctp
+	branch = master
